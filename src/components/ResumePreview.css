@@ -1,0 +1,655 @@
+/* Preview Container */
+.preview-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  padding: 2rem;
+  position: relative;
+}
+
+.preview-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.05) 0%, transparent 50%);
+  z-index: 0;
+}
+
+/* Preview Actions */
+.preview-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem 2rem;
+  background: rgba(30, 41, 59, 0.8);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 1;
+  animation: slideInDown 0.5s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Buttons */
+.btn-secondary, .btn-primary {
+  padding: 0.875rem 1.75rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-secondary::before, .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, rgba(100, 116, 139, 0.2), rgba(71, 85, 105, 0.2));
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, rgba(100, 116, 139, 0.3), rgba(71, 85, 105, 0.3));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  color: #f1f5f9;
+}
+
+.btn-secondary:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+  box-shadow: 
+    0 4px 20px rgba(99, 102, 241, 0.3),
+    0 0 0 1px rgba(99, 102, 241, 0.1);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 30px rgba(99, 102, 241, 0.4),
+    0 0 0 1px rgba(99, 102, 241, 0.2);
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+/* Resume Preview Styling */
+.resume-preview {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  animation: fadeInUp 0.6s ease-out;
+  min-height: 297mm; /* A4 height */
+  box-sizing: border-box;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Resume Header */
+.resume-header {
+  text-align: center;
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 3px solid;
+  border-image: linear-gradient(to right, #6366f1, #8b5cf6, #ec4899) 1;
+  position: relative;
+}
+
+.resume-header h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+  background: linear-gradient(45deg, #1e293b, #475569);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.resume-header h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #6366f1;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.contact-info span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #64748b;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.contact-info span:hover {
+  background: #f1f5f9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+}
+
+/* Sections */
+.section {
+  margin-bottom: 2.5rem;
+  padding-left: 2rem;
+  position: relative;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 4px;
+  height: calc(100% - 1rem);
+  background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+  border-radius: 4px;
+}
+
+.section h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section h3::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #6366f1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+/* Content Styling */
+.section .content {
+  color: #475569;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.section .content p {
+  margin-bottom: 0.75rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.section .content p::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #6366f1;
+  font-size: 1.2rem;
+}
+
+.section .content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Professional Summary Specific */
+.section:first-of-type .content p {
+  padding-left: 0;
+}
+
+.section:first-of-type .content p::before {
+  display: none;
+}
+
+/* Skills Container */
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.skill-tag {
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  color: #475569;
+  padding: 0.5rem 1.25rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid #cbd5e1;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.skill-tag:hover {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.2);
+  border-color: transparent;
+}
+
+.skill-tag:hover::before {
+  left: 100%;
+}
+
+/* Resume Footer */
+.resume-footer {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 2px dashed #e2e8f0;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  color: #94a3b8;
+  font-size: 1.2rem;
+  position: relative;
+}
+
+.loading::after {
+  content: '';
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(99, 102, 241, 0.2);
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-top: 1.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Not Found State */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  text-align: center;
+  color: #f1f5f9;
+}
+
+.not-found h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #e2e8f0;
+}
+
+.not-found p {
+  color: #94a3b8;
+  max-width: 500px;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* Print Styles */
+@media print {
+  .preview-container {
+    background: white !important;
+    padding: 0 !important;
+  }
+  
+  .preview-actions {
+    display: none !important;
+  }
+  
+  .resume-preview {
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+  }
+  
+  .resume-header h1 {
+    -webkit-text-fill-color: #1e293b !important;
+    background: none !important;
+    color: #1e293b !important;
+  }
+  
+  .section::before {
+    background: #1e293b !important;
+  }
+  
+  .skill-tag {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  
+  /* Hide decorative elements for print */
+  .contact-info span:hover,
+  .skill-tag:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  
+  /* Ensure proper page breaks */
+  .section {
+    break-inside: avoid;
+  }
+  
+  .resume-footer {
+    break-before: avoid;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .resume-preview {
+    padding: 2.5rem;
+  }
+  
+  .resume-header h1 {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .preview-container {
+    padding: 1rem;
+  }
+  
+  .preview-actions {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .preview-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .resume-preview {
+    padding: 2rem;
+    border-radius: 16px;
+  }
+  
+  .resume-header h1 {
+    font-size: 2rem;
+  }
+  
+  .resume-header h2 {
+    font-size: 1.2rem;
+  }
+  
+  .contact-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .contact-info span {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .section {
+    padding-left: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-preview {
+    padding: 1.5rem;
+  }
+  
+  .resume-header h1 {
+    font-size: 1.75rem;
+  }
+  
+  .resume-header h2 {
+    font-size: 1.1rem;
+  }
+  
+  .section h3 {
+    font-size: 1.2rem;
+  }
+  
+  .section .content {
+    font-size: 1rem;
+  }
+}
+
+/* Optional: Watermark effect */
+.resume-preview::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-size: 12rem;
+  font-weight: 900;
+  color: rgba(99, 102, 241, 0.03);
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+  opacity: 0;
+  animation: fadeInWatermark 0.8s ease-out 0.5s forwards;
+}
+
+@keyframes fadeInWatermark {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Section-specific icons using pseudo-elements */
+.section:nth-child(2) h3::after { /* Summary */
+  content: '📝';
+  font-size: 1rem;
+  margin-left: 0.5rem;
+}
+
+.section:nth-child(3) h3::after { /* Experience */
+  content: '💼';
+  font-size: 1rem;
+  margin-left: 0.5rem;
+}
+
+.section:nth-child(4) h3::after { /* Education */
+  content: '🎓';
+  font-size: 1rem;
+  margin-left: 0.5rem;
+}
+
+.section:nth-child(5) h3::after { /* Skills */
+  content: '⚡';
+  font-size: 1rem;
+  margin-left: 0.5rem;
+}
+
+/* Floating animation for resume card */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.resume-preview {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Scrollbar for the container */
+.preview-container::-webkit-scrollbar {
+  width: 12px;
+}
+
+.preview-container::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.5);
+  border-radius: 6px;
+}
+
+.preview-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+  border-radius: 6px;
+  border: 3px solid rgba(30, 41, 59, 0.5);
+}
+
+.preview-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #8b5cf6, #a78bfa);
+}
+
+/* Enhanced contact info with icons */
+.contact-info span:nth-child(1)::before { /* Email */
+  content: '📧';
+}
+
+.contact-info span:nth-child(2)::before { /* Phone */
+  content: '📱';
+}
+
+.contact-info span:nth-child(3)::before { /* Location */
+  content: '📍';
+}
+
+.contact-info span::before {
+  font-size: 1.1rem;
+}
+
+/* Focus states for accessibility */
+button:focus-visible {
+  outline: 3px solid #6366f1;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Smooth transitions for all interactive elements */
+.resume-preview * {
+  transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Page border effect for resume */
+.resume-preview::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Optional: Add subtle pattern overlay */
+.resume-preview {
+  position: relative;
+}
+
+.resume-preview::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 20px;
+}
